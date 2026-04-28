@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CollegeBazaar — Greater Noida</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="logo">College<span>Bazaar</span></div>
+  <div class="header-actions">
+    <div class="notif" onclick="showToast('🔔 2 new messages!')">
+      🔔<div class="notif-dot"></div>
+    </div>
+    <button class="btn btn-outline" onclick="toggleLogin()">Login</button>
+    <button class="btn btn-primary" onclick="openSell()">+ Sell</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Buy &amp; Sell in Greater Noida</h1>
+  <p>Your college community marketplace — Books, Gadgets &amp; More</p>
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="Search books, laptops, appliances..." oninput="filterListings()">
+    <select id="sortSelect" onchange="filterListings()">
+      <option value="recent">Recent</option>
+      <option value="low">Price: Low</option>
+      <option value="high">Price: High</option>
+    </select>
+    <button onclick="filterListings()">Search</button>
+  </div>
+</div>
+
+<!-- COLLEGES STRIP -->
+<div class="colleges-strip" id="collegesStrip">
+  <div class="college-pill active" onclick="filterCollege('All')">All Colleges</div>
+  <div class="college-pill" onclick="filterCollege('GNIOT')">GNIOT</div>
+  <div class="college-pill" onclick="filterCollege('GL Bajaj')">GL Bajaj</div>
+  <div class="college-pill" onclick="filterCollege('Sharda')">Sharda University</div>
+  <div class="college-pill" onclick="filterCollege('Galgotias')">Galgotias</div>
+  <div class="college-pill" onclick="filterCollege('NIET')">NIET</div>
+  <div class="college-pill" onclick="filterCollege('Bennett University')">Bennett University</div>
+  <div class="college-pill" onclick="filterCollege('Amity')">Amity</div>
+  <div class="college-pill" onclick="filterCollege('IMS Noida')">IMS Noida</div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat-item"><div class="stat-num" id="statsActive">124</div><div class="stat-label">Active Listings</div></div>
+  <div class="stat-item"><div class="stat-num" id="statsStudents">2,340</div><div class="stat-label">Students</div></div>
+  <div class="stat-item"><div class="stat-num" id="statsSold">890</div><div class="stat-label">Items Sold</div></div>
+  <div class="stat-item"><div class="stat-num">₹12L+</div><div class="stat-label">Saved by Students</div></div>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+  <!-- CATEGORIES -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-title">Browse by Category</span>
+    </div>
+    <div class="cats">
+      <div class="cat active" onclick="setCat('All')"><span class="cat-icon">🏬</span><span class="cat-name">All</span></div>
+      <div class="cat" onclick="setCat('Books')"><span class="cat-icon">📚</span><span class="cat-name">Books</span></div>
+      <div class="cat" onclick="setCat('Electronics')"><span class="cat-icon">💻</span><span class="cat-name">Electronics</span></div>
+      <div class="cat" onclick="setCat('Gadgets')"><span class="cat-icon">🎧</span><span class="cat-name">Gadgets</span></div>
+      <div class="cat" onclick="setCat('Appliances')"><span class="cat-icon">🍳</span><span class="cat-name">Appliances</span></div>
+      <div class="cat" onclick="setCat('Furniture')"><span class="cat-icon">🛋️</span><span class="cat-name">Furniture</span></div>
+      <div class="cat" onclick="setCat('Clothes')"><span class="cat-icon">👗</span><span class="cat-name">Clothes</span></div>
+      <div class="cat" onclick="setCat('Sports')"><span class="cat-icon">⚽</span><span class="cat-name">Sports</span></div>
+      <div class="cat" onclick="setCat('Stationery')"><span class="cat-icon">✏️</span><span class="cat-name">Stationery</span></div>
+    </div>
+  </div>
+
+  <!-- LISTINGS -->
+  <div class="section" style="padding-top:0">
+    <div class="section-header">
+      <span class="section-title" id="listingTitle">All Listings</span>
+      <span class="see-all" id="listingCount">Loading...</span>
+    </div>
+    <div class="filters">
+      <div class="filter-chip active" onclick="setFilter('All')">All</div>
+      <div class="filter-chip" onclick="setFilter('Like New')">Like New</div>
+      <div class="filter-chip" onclick="setFilter('Good')">Good Condition</div>
+      <div class="filter-chip" onclick="setFilter('Fair')">Fair</div>
+      <div class="filter-chip" onclick="setFilter('Urgent')">Urgent Sale</div>
+      <div class="filter-chip" onclick="setFilter('Under 500')">Under ₹500</div>
+      <div class="filter-chip" onclick="setFilter('Under 2000')">Under ₹2000</div>
+    </div>
+    <div class="grid" id="listingsGrid"></div>
+    <div class="empty" id="emptyState" style="display:none">
+      <div class="empty-icon">🔍</div>
+      <h3>No listings found</h3>
+      <p>Try different filters or be the first to sell here!</p>
+    </div>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav">
+  <div class="nav-item active" onclick="setPage('home', this)">
+    <span class="nav-icon">🏠</span>Home
+  </div>
+  <div class="nav-item" onclick="setPage('explore', this)">
+    <span class="nav-icon">🔍</span>Explore
+  </div>
+  <div class="nav-sell">
+    <button class="nav-sell-btn" onclick="openSell()">＋</button>
+  </div>
+  <div class="nav-item" onclick="setPage('chats', this)">
+    <span class="nav-icon">💬</span>Chats
+  </div>
+  <div class="nav-item" onclick="setPage('profile', this)">
+    <span class="nav-icon">👤</span>Profile
+  </div>
+</div>
+
+<!-- SELL MODAL -->
+<div class="modal-overlay" id="sellModal">
+  <div class="modal">
+    <div class="modal-header">
+      <span class="modal-title">Post a Listing</span>
+      <button class="close-btn" onclick="closeSell()">✕</button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Upload Photos</label>
+      <div class="upload-area" onclick="simulateUpload()">
+        <div class="upload-icon">📷</div>
+        <div class="upload-text">Tap to add photos (up to 5)</div>
+      </div>
+      <div class="img-preview" id="imgPreview"></div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Item Title *</label>
+      <input class="form-input" type="text" id="itemTitle" placeholder="e.g. Engineering Mathematics by R.K. Jain">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Category</label>
+        <select class="form-input" id="itemCategory">
+          <option>Books</option><option>Electronics</option><option>Gadgets</option>
+          <option>Appliances</option><option>Furniture</option><option>Clothes</option>
+          <option>Sports</option><option>Stationery</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Condition</label>
+        <select class="form-input" id="itemCondition">
+          <option>Like New</option><option>Good</option><option>Fair</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Price (₹) *</label>
+        <input class="form-input" type="number" id="itemPrice" placeholder="500">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Original Price (₹)</label>
+        <input class="form-input" type="number" id="itemOrigPrice" placeholder="1200">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Your College</label>
+      <select class="form-input" id="itemCollege">
+        <option>GNIOT</option><option>GL Bajaj</option><option>Sharda</option>
+        <option>Galgotias</option><option>NIET</option><option>Bennett University</option>
+        <option>Amity</option><option>IMS Noida</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Description</label>
+      <textarea class="form-input" id="itemDesc" rows="3" placeholder="Describe the item, reason for selling..."></textarea>
+    </div>
+    <div class="form-group">
+      <label class="form-label">WhatsApp Number</label>
+      <input class="form-input" type="tel" id="itemPhone" placeholder="9876543210">
+    </div>
+    <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-bottom:16px;cursor:pointer">
+      <input type="checkbox" id="urgentCheck"> Mark as Urgent Sale
+    </label>
+    <button class="btn-submit" onclick="submitListing()">Post Listing</button>
+  </div>
+</div>
+
+<!-- DETAIL MODAL -->
+<div class="modal-overlay" id="detailModal">
+  <div class="detail-modal">
+    <div id="detailContent"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
